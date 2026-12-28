@@ -1,4 +1,4 @@
 {
-  "files": { "includes": ["**", "!dist"] },
+  "files": { "includes": ["**", "!dist", "!public/logo.svg"] },
   "formatter": { "indentStyle": "space", "lineWidth": 100 }
 }

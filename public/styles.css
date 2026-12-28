@@ -1,7 +1,7 @@
 :root {
   --bg: #fff;
   --fg: #111633;
-  --brand: #031187;
+  --brand: #03298c;
   --accent: #3f95ea;
   --on-brand: #fff;
   --muted: color-mix(in srgb, var(--fg) 68%, var(--bg));
@@ -28,7 +28,6 @@
   --stroke-pulse: 2;
   --duration-pulse: 5s;
   --layer-top: 10;
-  --logo-clean: brightness(1.04);
   --size-network-small: 15rem;
 
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -101,8 +100,6 @@
 }
 
 .brand-logo {
-  mix-blend-mode: multiply;
-  filter: var(--logo-clean);
   width: 2.75rem;
   height: auto;
 }
@@ -125,12 +122,6 @@
 .hero-text {
   display: grid;
   gap: var(--space-md);
-}
-
-.eyebrow {
-  color: var(--brand);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
 }
 
 .title {
@@ -196,16 +187,6 @@
   font-weight: normal;
 }
 
-.stat {
-  display: grid;
-}
-
-.stat-number {
-  color: var(--brand);
-  font-size: var(--font-size-title);
-  line-height: var(--line-tight);
-}
-
 .author {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
@@ -227,15 +208,35 @@
 }
 
 .header {
+  display: grid;
+  border-radius: var(--radius-pill);
   position: sticky;
   top: var(--space-sm);
   z-index: var(--layer-top);
   width: min(100% - 2 * var(--space-sm), var(--width-page) + 2 * var(--space-md));
   margin: var(--space-sm) auto 0;
   background: var(--header-bg);
-  box-shadow: var(--shadow);
   -webkit-backdrop-filter: blur(var(--blur));
   backdrop-filter: blur(var(--blur));
+}
+
+/* La sombra va aparte para animar solo su opacidad. */
+.header::after {
+  content: "";
+  grid-area: 1 / 1;
+  border-radius: inherit;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease);
+}
+
+.header.is-scrolled::after {
+  opacity: 1;
+}
+
+.bar {
+  grid-area: 1 / 1;
 }
 
 .nav-link {
@@ -376,6 +377,7 @@
 }
 
 .steps {
+  --width-card: 12rem;
   counter-reset: step;
 }
 
@@ -389,6 +391,48 @@
   content: "0" counter(step);
   color: var(--muted);
   font-size: var(--font-size-sm);
+}
+
+.form {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+}
+
+.field {
+  display: grid;
+  justify-self: stretch;
+  gap: var(--space-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.control {
+  width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-weight: normal;
+}
+
+.select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    right var(--space-md) center,
+    right var(--space-sm) center;
+  background-size: var(--space-xs) var(--space-xs);
+  background-repeat: no-repeat;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
 }
 
 .statement {
@@ -433,6 +477,9 @@
 }
 
 .button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--font-weight-medium);
   transition:
     transform var(--duration-fast) var(--ease),
     box-shadow var(--duration-fast) var(--ease);
@@ -476,6 +523,10 @@
 }
 
 @media (max-width: 40rem) {
+  .header {
+    border-radius: var(--radius);
+  }
+
   .network {
     --size-network-small: 10rem;
   }
@@ -485,7 +536,10 @@
   }
 
   .nav {
-    gap: var(--space-sm);
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--space-xs);
   }
 
   .fab {
@@ -527,6 +581,7 @@
   .card,
   .button,
   .nav-link,
+  .header::after,
   .reveal {
     transition: none;
   }

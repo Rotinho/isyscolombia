@@ -1,18 +1,5 @@
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const format = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ".");
-
-function count(node) {
-  const target = Number(node.dataset.count);
-  const start = performance.now();
-  const step = (now) => {
-    const t = Math.min(Math.max((now - start) / 1200, 0), 1);
-    node.textContent = format(Math.round(target * (1 - (1 - t) ** 3)));
-    if (t < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
 function onFirstView(nodes, run) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -31,7 +18,6 @@ if (!still) {
   );
   for (const node of below) node.classList.add("reveal", "is-hidden");
   onFirstView(below, (node) => node.classList.remove("is-hidden"));
-  onFirstView(document.querySelectorAll("[data-count]"), count);
 }
 
 // El botón flotante sobra mientras se ve el de la portada.
@@ -39,3 +25,18 @@ const fab = document.querySelector(".fab");
 new IntersectionObserver(([entry]) => {
   fab.classList.toggle("is-away", entry.isIntersecting);
 }).observe(document.querySelector(".hero .actions"));
+
+// Sin JS el formulario igual abre WhatsApp con lo escrito.
+document.querySelector(".form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const kind = document.querySelector("#order-kind").value;
+  const technician = document.querySelector("#order-technician").checked ? " Soy técnico." : "";
+  const detail = document.querySelector("#order-detail").value.trim();
+  const text = `Hola, necesito: ${kind}.${technician} ${detail}`;
+  window.open(`${event.target.action}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+});
+
+const header = document.querySelector(".header");
+const shade = () => header.classList.toggle("is-scrolled", window.scrollY > 0);
+window.addEventListener("scroll", shade, { passive: true });
+shade();
