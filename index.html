@@ -42,6 +42,7 @@
     </script>
   </head>
   <body class="page">
+    <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="header">
       <div class="bar">
       <a class="brand" href="#inicio">
@@ -58,7 +59,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="contenido" tabindex="-1">
       <section class="hero" id="inicio">
         <svg class="network" viewBox="-200 -200 400 400" aria-hidden="true">
           <line class="net-line" x1="-150" y1="-90" x2="-60" y2="-160" />
@@ -156,32 +157,28 @@
       </section>
 
       <section class="section" id="tienda">
-        <div class="wrap stack">
-          <h2 class="heading">Tienda</h2>
-          <ul class="grid">
-            <li class="card">
-              <h3 class="card-title">Accesorios</h3>
-              <p class="muted">Cargadores, baterías, teclados, mouse, parlantes y bases refrigerantes.</p>
-            </li>
-            <li class="card">
-              <h3 class="card-title">Repuestos</h3>
-              <p class="muted">Pantallas, discos, memorias RAM y más. Si eres técnico, te damos mejor precio.</p>
-            </li>
-            <li class="card">
-              <h3 class="card-title">Equipos</h3>
-              <p class="muted">Nuevos y usados, de oficina y gamer.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section" id="pedir">
         <div class="wrap split">
           <div class="stack">
+            <h2 class="heading">Tienda</h2>
+            <ul class="rows">
+              <li class="row">
+                <h3 class="card-title">Accesorios</h3>
+                <p class="muted">Cargadores, baterías, teclados, mouse, parlantes y bases refrigerantes.</p>
+              </li>
+              <li class="row">
+                <h3 class="card-title">Repuestos</h3>
+                <p class="muted">Pantallas, discos, memorias RAM y más. Si eres técnico, te damos mejor precio.</p>
+              </li>
+              <li class="row">
+                <h3 class="card-title">Equipos</h3>
+                <p class="muted">Nuevos y usados, de oficina y gamer.</p>
+              </li>
+            </ul>
+          </div>
+          <div class="stack" id="pedir">
             <h2 class="heading">Pide por WhatsApp</h2>
             <p class="lead">Cuéntanos qué necesitas y te abrimos el chat con el mensaje listo.</p>
-          </div>
-          <form class="form" action="https://wa.me/573204441838" method="get" target="_blank">
+            <form class="form" action="https://wa.me/573204441838" method="get" target="_blank">
             <label class="field">
               ¿Qué necesitas?
               <select class="control select" id="order-kind">
@@ -201,6 +198,7 @@
             </label>
             <button class="button" type="submit">Enviar por WhatsApp</button>
           </form>
+          </div>
         </div>
       </section>
 
@@ -257,8 +255,8 @@
       <section class="section" id="clientes">
         <div class="wrap stack">
           <h2 class="heading">Clientes</h2>
-          <ul class="grid">
-          <li class="card card-quote">
+          <ul class="quotes">
+          <li class="card card-quote card-featured">
             <blockquote class="quote">«He dejado los equipos de mi empresa en manos de los mejores.»</blockquote>
             <p class="author">Juan M. <span class="muted">· Administrador de empresas</span></p>
           </li>
