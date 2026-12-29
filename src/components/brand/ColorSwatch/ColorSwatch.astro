@@ -1,0 +1,19 @@
+---
+import CopyButton from "@/components/brand/CopyButton/CopyButton.astro";
+import Card from "@/components/ui/Card/Card.astro";
+import type { BrandColor } from "@/types";
+import styles from "./ColorSwatch.module.css";
+
+interface Props {
+  color: BrandColor;
+}
+
+const { color } = Astro.props;
+---
+
+<Card as="li">
+  <span class={styles.sample} style={`--swatch: ${color.value}`}></span>
+  <h3 class="card-title">{color.name}</h3>
+  <p class="muted">{color.use}</p>
+  <CopyButton text={color.value} label={`Copiar ${color.value}`} />
+</Card>

@@ -1,0 +1,6 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-card)), 1fr));
+  gap: var(--space-sm);
+  list-style: none;
+}

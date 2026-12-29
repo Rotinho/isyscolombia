@@ -2,9 +2,9 @@
   command = "bun run build"
   publish = "dist"
 
-# Los archivos de assets/ llevan la versión en el nombre; la fuente no cambia.
+# Los archivos de _astro/ llevan la versión en el nombre; la fuente no cambia.
 [[headers]]
-  for = "/assets/*"
+  for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 

@@ -1,0 +1,15 @@
+.skip {
+  position: fixed;
+  top: var(--space-xs);
+  left: var(--space-xs);
+  z-index: calc(var(--layer-top) + 1);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius);
+  background: var(--brand);
+  color: var(--on-brand);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}

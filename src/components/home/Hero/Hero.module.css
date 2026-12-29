@@ -1,0 +1,90 @@
+.hero {
+  display: grid;
+  background-color: var(--bg);
+  grid-template-columns: minmax(0, 1fr);
+  min-height: var(--height-hero);
+}
+
+/* Fondo del hero: se desvanece hacia abajo para que el texto se lea. */
+.mosaic {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  contain: size;
+  mask-image: linear-gradient(to bottom, #000 30%, var(--mask-faint) 55%, transparent 78%);
+}
+
+.content {
+  display: grid;
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: end;
+  padding-bottom: var(--section-pad);
+  justify-items: start;
+  gap: var(--space-md);
+}
+
+.content :global(.lead) {
+  max-width: var(--width-hero-lead);
+  text-wrap: balance;
+}
+
+.title {
+  letter-spacing: var(--tracking-tight);
+  color: var(--brand);
+  font-size: var(--font-size-title);
+  line-height: var(--line-tight);
+  text-wrap: balance;
+}
+
+.line {
+  display: block;
+}
+
+/* Todas las palabras ocupan la misma celda y se turnan. */
+.rotator {
+  display: inline-grid;
+}
+
+.word {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: rotate-word calc(var(--words) * var(--duration-word)) var(--ease) infinite;
+  animation-delay: calc(var(--turn) * var(--duration-word) - var(--duration-word) / 4);
+}
+
+/* Desde CSS para que el título se lea como una sola frase en buscadores. */
+.word[data-word]::after {
+  content: attr(data-word);
+}
+
+/* Los porcentajes están pensados para seis palabras. */
+@keyframes rotate-word {
+  0% {
+    opacity: 0;
+    translate: 0 30%;
+  }
+
+  3%,
+  16% {
+    opacity: 1;
+    translate: 0;
+  }
+
+  19%,
+  100% {
+    opacity: 0;
+    translate: 0 -30%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    animation: none;
+  }
+
+  .first {
+    opacity: 1;
+  }
+}

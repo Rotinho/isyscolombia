@@ -1,0 +1,16 @@
+---
+import Button from "@/components/ui/Button/Button.astro";
+
+interface Props {
+  text: string;
+  label?: string;
+}
+
+const { text, label = "Copiar" } = Astro.props;
+---
+
+<Button variant="ghost" data-copy={text}>{label}</Button>
+
+<script>
+  import "./CopyButton.client";
+</script>

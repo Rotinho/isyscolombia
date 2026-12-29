@@ -1,0 +1,47 @@
+.button {
+  min-height: var(--size-touch);
+  padding: var(--space-xs) var(--space-md);
+  border: var(--border-width) solid var(--brand);
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  color: var(--on-brand);
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  transition:
+    transform var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease);
+}
+
+.solid {
+  /* La variante por defecto es la base. */
+}
+
+.ghost {
+  background: transparent;
+  color: var(--brand);
+}
+
+.button.light {
+  border-color: var(--on-brand);
+  background: var(--on-brand);
+  color: var(--brand);
+}
+
+.button:active {
+  transform: scale(var(--press));
+}
+
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(var(--lift));
+    box-shadow: var(--shadow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

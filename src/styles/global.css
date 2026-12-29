@@ -1,0 +1,200 @@
+@import "./tokens.css";
+@import "./tiles.css";
+
+@layer base {
+  /* Se define en el body (.page) y los demás lo heredan. */
+  .page {
+    box-sizing: border-box;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+  }
+
+  ::selection {
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+
+  :focus-visible {
+    outline: var(--width-outline) solid var(--focus-ring);
+    outline-offset: var(--width-outline);
+  }
+
+  .page {
+    /* Azul detrás: Safari deja asomar este fondo en el último medio píxel.
+     La mitad de arriba va blanca: detrás del encabezado no debe verse azul. */
+    background: linear-gradient(var(--bg), var(--bg)) top / 100% 50% no-repeat var(--brand);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: var(--font-size-md);
+    line-height: var(--line-body);
+  }
+
+  /* Sin contenedor con margen: cada elemento a ancho de página pone su gutter. */
+  .wrap {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+  }
+
+  .gutter {
+    padding-inline: var(--gutter);
+  }
+
+  .track {
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  .lead {
+    max-width: var(--width-text);
+    color: var(--lead-color, var(--muted));
+    font-size: var(--font-size-lg);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .heading {
+    font-size: var(--font-size-xl);
+    line-height: var(--line-tight);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-card)), 1fr));
+    gap: var(--space-sm);
+    list-style: none;
+  }
+
+  .title-group {
+    display: grid;
+    gap: var(--gap-title);
+  }
+
+  .card-title {
+    color: var(--brand);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-tight);
+  }
+
+  .muted {
+    color: var(--muted);
+    font-weight: normal;
+  }
+
+  .link {
+    display: inline-block;
+    padding-block: var(--space-xs);
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+
+  .statement-large {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-title);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--line-tight);
+    text-wrap: balance;
+  }
+
+  .button-with-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .swipe {
+    grid-area: 1 / 1;
+  }
+
+  /* En celular los servicios se deslizan; en pantallas anchas siguen en rejilla. */
+  @media (max-width: 48rem) {
+    .swipe {
+      grid-template-columns: none;
+      grid-auto-columns: var(--width-swipe);
+      grid-auto-flow: column;
+      padding-block: var(--space-xs);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .swipe > * {
+      scroll-snap-align: start;
+    }
+  }
+
+  .section {
+    padding-block: var(--section-pad);
+    background-color: var(--section-bg, var(--bg));
+    border-top: var(--border-width) solid var(--border);
+  }
+
+  .section-tint {
+    --section-bg: var(--tint);
+  }
+
+  .stack {
+    display: grid;
+    align-content: start;
+    gap: var(--space-md);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-lg);
+  }
+
+  /* Cifras del mismo ancho, para que el año no baile al contar. */
+  .number {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .statement {
+    color: var(--brand);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-tight);
+    text-wrap: balance;
+  }
+
+  /* Un pedazo quieto del mosaico del hero en una esquina de cada sección.
+   El relleno pasa a ser filas de la rejilla para que la figura llegue al borde. */
+  .has-art {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(var(--section-pad), 1fr) auto minmax(var(--section-pad), 1fr);
+    padding-block: 0;
+  }
+
+  .wrap.stack {
+    gap: var(--gap-block);
+  }
+
+  .has-art > .wrap {
+    grid-area: 2 / 1;
+    z-index: 1; /* sobre el fondo: la máscara del mosaico lo pintaría encima y tapa los clics */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
+  }
+}

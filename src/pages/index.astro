@@ -1,0 +1,47 @@
+---
+import About from "@/components/home/About/About.astro";
+import Clients from "@/components/home/Clients/Clients.astro";
+import Contact from "@/components/home/Contact/Contact.astro";
+import FloatingButton from "@/components/home/FloatingButton/FloatingButton.astro";
+import Header from "@/components/home/Header/Header.astro";
+import Hero from "@/components/home/Hero/Hero.astro";
+import Problems from "@/components/home/Problems/Problems.astro";
+import Process from "@/components/home/Process/Process.astro";
+import PromoBanner from "@/components/home/PromoBanner/PromoBanner.astro";
+import SeoHead from "@/components/home/SeoHead/SeoHead.astro";
+import OfferSection from "@/components/ui/OfferSection/OfferSection.astro";
+import { services } from "@/data/services";
+import { shopItems } from "@/data/shop";
+import { site } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout/BaseLayout.astro";
+---
+
+<BaseLayout title={site.title}>
+  <SeoHead slot="head" />
+  <Header>
+    <PromoBanner />
+  </Header>
+  <main id="contenido" tabindex="-1">
+    <Hero />
+    <Problems />
+    <Process />
+    <OfferSection
+      id="servicios"
+      title="Servicios"
+      offers={services}
+      action="Más información"
+      art={{ viewBox: "200 100 300 300", position: "top-right" }}
+    />
+    <OfferSection
+      id="tienda"
+      title="Tienda"
+      offers={shopItems}
+      action="Consultar"
+      art={{ viewBox: "900 100 300 300", position: "bottom-left" }}
+    />
+    <About />
+    <Clients />
+    <Contact />
+  </main>
+  <FloatingButton />
+</BaseLayout>

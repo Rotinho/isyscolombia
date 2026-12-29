@@ -1,4 +1,16 @@
 {
-  "files": { "includes": ["**", "!dist", "!public/logo*.svg"] },
-  "formatter": { "indentStyle": "space", "lineWidth": 100 }
+  "files": { "includes": ["**", "!dist", "!.astro", "!public/logo*.svg"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "css": { "parser": { "cssModules": true } },
+  "overrides": [
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": { "noUnusedVariables": "off", "noUnusedImports": "off" },
+          "style": { "useImportType": "off" }
+        }
+      }
+    }
+  ]
 }

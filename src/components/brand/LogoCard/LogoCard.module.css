@@ -1,0 +1,14 @@
+.card {
+  justify-items: center;
+}
+
+.card.dark {
+  background: var(--brand);
+}
+
+.sample {
+  width: var(--width-logo, 12rem);
+  max-width: 100%;
+  height: auto;
+  padding: var(--space-md);
+}

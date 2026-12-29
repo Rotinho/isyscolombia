@@ -1,0 +1,74 @@
+---
+import BrandGrid from "@/components/brand/BrandGrid/BrandGrid.astro";
+import BrandSection from "@/components/brand/BrandSection/BrandSection.astro";
+import ColorSwatch from "@/components/brand/ColorSwatch/ColorSwatch.astro";
+import LogoCard from "@/components/brand/LogoCard/LogoCard.astro";
+import PieceCard from "@/components/brand/PieceCard/PieceCard.astro";
+import TextCard from "@/components/brand/TextCard/TextCard.astro";
+import Button from "@/components/ui/Button/Button.astro";
+import Tiles from "@/components/ui/Tiles/Tiles.astro";
+import { colors, readyTexts } from "@/data/brand";
+import BaseLayout from "@/layouts/BaseLayout/BaseLayout.astro";
+import styles from "./_marca.module.css";
+
+const logos = (["Símbolo", "Horizontal", "Vertical"] as const).flatMap((label) =>
+  (["azul", "blanco"] as const).map((color) => ({ label, color })),
+);
+const pieces = [
+  {
+    file: "publicacion",
+    alt: "Publicación cuadrada de ejemplo",
+    download: "Descargar publicación",
+  },
+  { file: "estado", alt: "Estado vertical de ejemplo", download: "Descargar estado" },
+  {
+    file: "publicacion-azul",
+    alt: "Publicación cuadrada de ejemplo en azul",
+    download: "Descargar publicación en azul",
+  },
+  {
+    file: "estado-azul",
+    alt: "Estado vertical de ejemplo en azul",
+    download: "Descargar estado en azul",
+  },
+  {
+    file: "publicacion-promo",
+    alt: "Ejemplo de publicación para una promoción",
+    download: "Descargar ejemplo de promoción",
+  },
+];
+---
+
+<BaseLayout title="Manual de marca · IS&S Colombia" class={styles.brandbook}>
+  <meta slot="head" name="robots" content="noindex" />
+  <main id="contenido">
+    <BrandSection title="Manual de marca" lead="Lo necesario para que todo lo que publiquen se vea de IS&S Colombia." />
+    <BrandSection title="Logo" lead="Usa el horizontal en espacios anchos, el vertical en los altos y el símbolo solo cuando el nombre ya esté cerca. Déjale aire alrededor, al menos un cuarto de su alto. No lo estires, no le cambies el color ni le pongas sombras." tint>
+      <BrandGrid>{logos.map((logo) => <LogoCard {...logo} />)}</BrandGrid>
+    </BrandSection>
+    <BrandSection title="Colores" lead="El azul manda; los demás acompañan.">
+      <BrandGrid>{colors.map((color) => <ColorSwatch color={color} />)}</BrandGrid>
+    </BrandSection>
+    <BrandSection title="Letra" lead="Instrument Sans, gratuita en Google Fonts. Negrita para títulos; normal para el texto. Si no la tienes, usa Arial." tint>
+      <div class="stack gutter">
+        <p class="statement-large">Reparamos tu equipo</p>
+        <p class="statement">Cuidamos los equipos de los que depende tu trabajo.</p>
+        <p>Texto normal: frases cortas y claras. 0123456789</p>
+        <p class="actions">
+          <Button variant="ghost" href="https://fonts.google.com/specimen/Instrument+Sans">Descargar la letra</Button>
+        </p>
+      </div>
+    </BrandSection>
+    <BrandSection title="Figuras" lead="Cuadros, círculos y triángulos en una rejilla. Casi todos en gris muy suave, máximo dos en azul, y lejos del texto.">
+      <div class="gutter">
+        <svg class={styles.pattern} viewBox="0 0 800 400" aria-hidden="true"><Tiles /></svg>
+      </div>
+    </BrandSection>
+    <BrandSection title="Voz" lead="Háblale de tú a la persona. Di qué hacemos y qué sigue, sin tecnicismos ni promesas que no podamos cumplir." tint>
+      <BrandGrid>{readyTexts.map((item) => <TextCard {...item} />)}</BrandGrid>
+    </BrandSection>
+    <BrandSection title="Piezas listas" lead="Para publicar tal cual, o como guía para las nuevas.">
+      <BrandGrid>{pieces.map((piece) => <PieceCard {...piece} />)}</BrandGrid>
+    </BrandSection>
+  </main>
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+import Button from "@/components/ui/Button/Button.astro";
+import Section from "@/components/ui/Section/Section.astro";
+import { messages } from "@/data/messages";
+import { steps } from "@/data/steps";
+import { whatsappUrl } from "@/utils/whatsapp";
+import styles from "./Process.module.css";
+---
+
+<Section art={{ viewBox: "1300 0 300 300", position: "bottom-left" }}>
+  <div class="title-group gutter">
+    <h2 class="heading">Cómo trabajamos</h2>
+    <p class="lead">Lo resolvemos en remoto o vamos a tu domicilio.</p>
+  </div>
+  <ol class:list={["gutter", styles.route]} style={`--steps: ${steps.length}`} data-route>
+    {
+      steps.map((step, index) => (
+        <li class={styles.step} style={`--turn: ${index}`}>
+          <span class:list={["number", styles.dot]}>{String(index + 1).padStart(2, "0")}</span>
+          <div class={styles.text}>
+            <h3 class="card-title">{step.title}</h3>
+            <p class="muted">{step.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="actions gutter">
+    <Button href={whatsappUrl(messages.process)} icon="whatsapp">Empezar por WhatsApp</Button>
+  </p>
+</Section>
+
+<script>
+  import "./Process.client";
+</script>

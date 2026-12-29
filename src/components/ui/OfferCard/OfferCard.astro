@@ -1,0 +1,23 @@
+---
+import Card from "@/components/ui/Card/Card.astro";
+import Icon from "@/components/ui/Icon/Icon.astro";
+import type { Offer } from "@/types";
+import { whatsappUrl } from "@/utils/whatsapp";
+import styles from "./OfferCard.module.css";
+
+interface Props {
+  offer: Offer;
+  action: string;
+}
+
+const { offer, action } = Astro.props;
+---
+
+<li>
+  <Card as="a" class={styles.link} href={whatsappUrl(offer.message)} target="_blank" rel="noopener">
+    <Icon name={offer.icon} size="lg" />
+    <h3 class="card-title">{offer.title}</h3>
+    <p class="muted">{offer.text}</p>
+    <span class={styles.action}>{action} <Icon name="arrowRight" /></span>
+  </Card>
+</li>

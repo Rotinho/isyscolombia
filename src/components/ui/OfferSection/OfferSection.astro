@@ -1,0 +1,27 @@
+---
+import OfferCard from "@/components/ui/OfferCard/OfferCard.astro";
+import Scroller from "@/components/ui/Scroller/Scroller.astro";
+import Section from "@/components/ui/Section/Section.astro";
+import type { Props as Art } from "@/components/ui/SectionArt/SectionArt.astro";
+import type { Offer } from "@/types";
+
+interface Props {
+  id: string;
+  title: string;
+  offers: Offer[];
+  /** Texto del enlace de cada tarjeta. */
+  action: string;
+  art: Art;
+}
+
+const { id, title, offers, action, art } = Astro.props;
+---
+
+<Section id={id} art={art}>
+  <h2 class="heading gutter">{title}</h2>
+  <Scroller>
+    <ul class="grid track swipe">
+      {offers.map((offer) => <OfferCard offer={offer} action={action} />)}
+    </ul>
+  </Scroller>
+</Section>

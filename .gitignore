@@ -1,4 +1,5 @@
 node_modules
 dist
+.astro
 conversacion.txt
 .DS_Store

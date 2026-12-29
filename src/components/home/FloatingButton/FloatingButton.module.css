@@ -1,0 +1,29 @@
+.fab {
+  display: none;
+}
+
+.fab:active {
+  transform: scale(var(--press));
+}
+
+@media (max-width: 40rem) {
+  .fab {
+    position: fixed;
+    right: var(--space-sm);
+    bottom: calc(var(--space-sm) + env(safe-area-inset-bottom));
+    z-index: var(--layer-top);
+    display: inline-flex;
+    padding: var(--space-xs) var(--space-md);
+    border: var(--border-width) solid var(--on-brand);
+    border-radius: var(--radius-pill);
+    background: var(--brand);
+    box-shadow: var(--shadow);
+    color: var(--on-brand);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+  }
+
+  .fab:global(.is-away) {
+    visibility: hidden;
+  }
+}

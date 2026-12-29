@@ -1,0 +1,31 @@
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+  padding: var(--pad-card);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition:
+    transform var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(var(--lift));
+    box-shadow: var(--shadow);
+  }
+}
+
+/* Dentro de una zona con desborde la sombra se cortaría. */
+@media (max-width: 48rem) {
+  :global(.swipe) .card:hover {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

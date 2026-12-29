@@ -1,0 +1,23 @@
+.art {
+  --fill-a: color-mix(in srgb, #000 var(--art-light), transparent);
+  --fill-b: color-mix(in srgb, #000 var(--art-dark), transparent);
+  --fill-c: color-mix(in srgb, var(--brand) var(--art-accent), transparent);
+  --tile-motion: none;
+  grid-area: 1 / 1 / -1 / 2;
+  width: var(--width-art);
+  aspect-ratio: 1;
+}
+
+.onBrand {
+  --fill-a: color-mix(in srgb, var(--on-brand) var(--art-on-brand-light), transparent);
+  --fill-b: color-mix(in srgb, var(--on-brand) var(--art-on-brand-dark), transparent);
+  --fill-c: color-mix(in srgb, var(--on-brand) var(--art-on-brand-accent), transparent);
+}
+
+.topRight {
+  place-self: start end;
+}
+
+.bottomLeft {
+  place-self: end start;
+}

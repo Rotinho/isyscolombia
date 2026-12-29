@@ -1,0 +1,23 @@
+---
+import Button from "@/components/ui/Button/Button.astro";
+import Card from "@/components/ui/Card/Card.astro";
+import styles from "./LogoCard.module.css";
+
+interface Props {
+  label: "Símbolo" | "Horizontal" | "Vertical";
+  color: "azul" | "blanco";
+}
+
+const { label, color } = Astro.props;
+const suffix = { Símbolo: "", Horizontal: "-horizontal", Vertical: "-vertical" }[label];
+const svg = `/logo${suffix}${color === "blanco" ? "-blanco" : ""}.svg`;
+const png = `/marca/logo${suffix}-${color}.png`;
+---
+
+<Card as="li" class:list={[styles.card, color === "blanco" && styles.dark]}>
+  <img class={styles.sample} src={svg} alt={`Logo ${label.toLowerCase()} ${color}`} />
+  <p class="actions">
+    <Button variant="light" href={png} download>{label} PNG</Button>
+    <Button variant="light" href={svg} download>SVG</Button>
+  </p>
+</Card>

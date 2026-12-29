@@ -1,0 +1,14 @@
+---
+import Icon from "@/components/ui/Icon/Icon.astro";
+import { messages } from "@/data/messages";
+import { whatsappUrl } from "@/utils/whatsapp";
+import styles from "./FloatingButton.module.css";
+---
+
+<a class:list={["button-with-icon", styles.fab]} href={whatsappUrl(messages.floating)} target="_blank" rel="noopener" data-fab>
+  <Icon name="whatsapp" />WhatsApp
+</a>
+
+<script>
+  import "./FloatingButton.client";
+</script>

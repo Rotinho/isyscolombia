@@ -1,0 +1,39 @@
+---
+import Icon from "@/components/ui/Icon/Icon.astro";
+import { navLinks } from "@/data/navigation";
+import { site } from "@/data/site";
+import styles from "./Header.module.css";
+
+// "Inicio" solo se ve en el menú de celular.
+const [home] = navLinks;
+---
+
+<div class={styles.dock}>
+<header class={styles.header} data-header>
+  <div class={styles.bar}>
+    <a class={styles.brand} href="#inicio">
+      <img class={styles.logo} src="/logo.svg" alt="" width="41" height="44" />
+      {site.name}
+    </a>
+    <button class={styles.toggle} type="button" popovertarget="menu">
+      <span data-menu-current>{home?.label}</span>
+      <Icon name="chevronDown" class={styles.chevron} />
+    </button>
+    <nav class={styles.nav} id="menu" popover aria-label="Principal" data-menu>
+      {
+        navLinks.map((link) => (
+          <a class:list={[styles.link, link === home && styles.home]} href={link.href} data-nav-link>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+  <!-- Lo que asoma por detrás del encabezado. -->
+  <div class={styles.tray}><slot /></div>
+</div>
+
+<script>
+  import "./Header.client";
+</script>

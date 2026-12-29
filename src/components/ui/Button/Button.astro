@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/Icon/Icon.astro";
+import type { IconName } from "@/components/ui/Icon/Icon.types";
+import styles from "./Button.module.css";
+
+type Props = Omit<HTMLAttributes<"a">, "type"> & {
+  variant?: "solid" | "ghost" | "light";
+  icon?: IconName;
+  iconPosition?: "start" | "end";
+};
+
+const {
+  variant = "solid",
+  icon,
+  iconPosition = "start",
+  href,
+  class: className,
+  ...rest
+} = Astro.props;
+// Con href es un enlace; sin él, un botón. Los enlaces a otros sitios abren aparte.
+const Tag = href ? "a" : "button";
+const external = typeof href === "string" && href.startsWith("http");
+---
+
+<Tag
+  class:list={[styles.button, styles[variant], icon && "button-with-icon", className]}
+  href={href}
+  type={href ? undefined : "button"}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener" : undefined}
+  {...rest}
+>
+  {icon && iconPosition === "start" && <Icon name={icon} />}
+  <slot />
+  {icon && iconPosition === "end" && <Icon name={icon} />}
+</Tag>

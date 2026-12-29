@@ -1,0 +1,29 @@
+---
+import Button from "@/components/ui/Button/Button.astro";
+import Card from "@/components/ui/Card/Card.astro";
+import Section from "@/components/ui/Section/Section.astro";
+import { site } from "@/data/site";
+import { testimonials } from "@/data/testimonials";
+import styles from "./Clients.module.css";
+---
+
+<Section id="clientes" art={{ viewBox: "1200 100 300 300", position: "bottom-left" }}>
+  <h2 class="heading gutter">Clientes</h2>
+  <ul class:list={["gutter", styles.quotes]}>
+    {
+      testimonials.map((testimonial, index) => (
+        <Card as="li" class:list={[styles.quoteCard, index === 0 && styles.featured]}>
+          <blockquote>«{testimonial.quote}»</blockquote>
+          <p class={styles.author}>
+            {testimonial.author} <span class="muted">· {testimonial.role}</span>
+          </p>
+        </Card>
+      ))
+    }
+  </ul>
+  <p class="actions gutter">
+    <Button variant="ghost" href={site.reviewsUrl} icon="arrowRight" iconPosition="end">
+      Ver calificaciones en Facebook
+    </Button>
+  </p>
+</Section>

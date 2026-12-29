@@ -1,0 +1,13 @@
+---
+import CopyButton from "@/components/brand/CopyButton/CopyButton.astro";
+import Card from "@/components/ui/Card/Card.astro";
+import type { TitledText } from "@/types";
+
+const { title, text } = Astro.props as TitledText;
+---
+
+<Card as="li">
+  <h3 class="card-title">{title}</h3>
+  <p>{text}</p>
+  <p class="actions"><CopyButton text={text} /></p>
+</Card>

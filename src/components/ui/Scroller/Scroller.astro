@@ -1,0 +1,12 @@
+---
+import styles from "./Scroller.module.css";
+---
+
+<!-- El hijo que se desliza lleva la clase "track". -->
+<div class:list={["scroller", styles.scroller]} data-scroller>
+  <slot />
+</div>
+
+<script>
+  import "./Scroller.client";
+</script>

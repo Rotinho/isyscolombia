@@ -1,0 +1,56 @@
+---
+import Button from "@/components/ui/Button/Button.astro";
+import Icon from "@/components/ui/Icon/Icon.astro";
+import { messages } from "@/data/messages";
+import { site } from "@/data/site";
+import { socials } from "@/data/socials";
+import { formatPhone } from "@/utils/phone";
+import { whatsappUrl } from "@/utils/whatsapp";
+import styles from "./Contact.module.css";
+---
+
+<section class:list={["has-art", styles.contact]} id="contacto">
+  <svg class={styles.mosaic} viewBox="0 0 1600 800" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    <use href="#tiles"></use>
+    <use href="#tiles" x="-800" y="400"></use>
+    <use href="#tiles" x="800" y="400"></use>
+  </svg>
+  <div class="wrap split gutter">
+    <div class="stack">
+      <div class="title-group">
+        <h2 class="heading">Contacto</h2>
+        <p class="lead">Escríbenos a cualquier hora. Las revisiones se programan de 7am a 10pm. De domingo a domingo.</p>
+      </div>
+      <p class="actions">
+        <Button variant="light" href={whatsappUrl(messages.contact)} icon="whatsapp">Escríbenos por WhatsApp</Button>
+      </p>
+      <p class={styles.socials}>
+        {
+          socials.map((social) => (
+            <a class={styles.social} href={social.url} target="_blank" rel="noopener">
+              <Icon name={social.icon} label={social.name} />
+            </a>
+          ))
+        }
+      </p>
+    </div>
+    <address class={styles.details}>
+      <div class={styles.detail}>
+        <p class={styles.label}>Teléfonos</p>
+        <div class={styles.phones}>
+          {
+            site.phones.map((phone) => (
+              <a class="link" href={`tel:+57${phone}`}>
+                <span class="number">{formatPhone(phone)}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <div class={styles.detail}>
+        <p class={styles.label}>Correo</p>
+        <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </address>
+  </div>
+</section>

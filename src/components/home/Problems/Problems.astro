@@ -1,0 +1,44 @@
+---
+import Button from "@/components/ui/Button/Button.astro";
+import Icon from "@/components/ui/Icon/Icon.astro";
+import Scroller from "@/components/ui/Scroller/Scroller.astro";
+import Section from "@/components/ui/Section/Section.astro";
+import { messages } from "@/data/messages";
+import { problems } from "@/data/problems";
+import { whatsappUrl } from "@/utils/whatsapp";
+import styles from "./Problems.module.css";
+---
+
+<Section class={styles.problems} art={{ viewBox: "500 0 300 300", position: "top-right", onBrand: true }}>
+  <div class="title-group gutter">
+    <h2 class="statement-large">¿Qué le pasa a tu equipo?</h2>
+    <p class="lead">Elige una opción, te ayudamos a solucionarlo.</p>
+  </div>
+  <Scroller>
+    <ul class:list={["track", styles.track]}>
+      {
+        problems.map((problem) => (
+          <li>
+            <a class={styles.problem} href={whatsappUrl(problem.message)} target="_blank" rel="noopener">
+              <Icon name={problem.icon} size="lg" />
+              {problem.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Scroller>
+  <p class:list={["actions", "gutter", styles.more]}>
+    <Button variant="light" href={whatsappUrl(messages.otherProblem)} icon="whatsapp">
+      ¿Tienes otro problema? Cuéntanos
+    </Button>
+    <span class={styles.arrows}>
+      <button class={styles.arrow} type="button" data-step="-1" aria-label="Ver anteriores">
+        <Icon name="arrowLeft" />
+      </button>
+      <button class={styles.arrow} type="button" data-step="1" aria-label="Ver siguientes">
+        <Icon name="arrowRight" />
+      </button>
+    </span>
+  </p>
+</Section>

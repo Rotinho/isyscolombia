@@ -1,0 +1,19 @@
+---
+import Section from "@/components/ui/Section/Section.astro";
+
+interface Props {
+  title: string;
+  lead: string;
+  tint?: boolean;
+}
+
+const { title, lead, tint } = Astro.props;
+---
+
+<Section tint={tint}>
+  <div class="title-group gutter">
+    <h2 class="heading">{title}</h2>
+    <p class="lead">{lead}</p>
+  </div>
+  <slot />
+</Section>

@@ -1,0 +1,44 @@
+---
+import Icon from "@/components/ui/Icon/Icon.astro";
+import { examplePromo, promos } from "@/data/promos";
+import { whatsappUrl } from "@/utils/whatsapp";
+import styles from "./PromoBanner.module.css";
+import { todayInColombia } from "./PromoBanner.utils";
+
+// Las vencidas no se publican; las demás salen ocultas y el navegador decide según el día.
+const today = todayInColombia();
+const list = [
+  ...promos.filter((promo) => promo.until >= today).map((promo) => ({ ...promo, example: false })),
+  ...(import.meta.env.DEV ? [{ ...examplePromo, example: true }] : []),
+];
+---
+
+{
+  list.map((promo) => (
+    <aside
+      class={styles.promo}
+      aria-label="Promoción"
+      hidden
+      data-promo
+      data-from={promo.from}
+      data-until={promo.until}
+      data-example={promo.example ? "" : undefined}
+    >
+      <div class={styles.bar}>
+        <a class={styles.link} href={whatsappUrl(promo.message)} target="_blank" rel="noopener">
+          <Icon name="whatsapp" />
+          <span>
+            {promo.text} <span class={styles.action}>Contáctanos</span>
+          </span>
+        </a>
+        <button class={styles.close} type="button" aria-label="Cerrar promoción" data-promo-close>
+          <Icon name="close" />
+        </button>
+      </div>
+    </aside>
+  ))
+}
+
+<script>
+  import "./PromoBanner.client";
+</script>

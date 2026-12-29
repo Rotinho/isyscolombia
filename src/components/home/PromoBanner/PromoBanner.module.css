@@ -1,0 +1,67 @@
+/* Pestaña que sale del borde inferior del encabezado. */
+.promo[hidden] {
+  display: none;
+}
+
+.bar {
+  --focus-ring: var(--on-brand);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0 var(--space-xs) 0 var(--space-md);
+  border-radius: 0 0 var(--tab-radius) var(--tab-radius);
+  background: var(--brand-glass);
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
+  color: var(--on-brand);
+  animation: slide-out var(--duration-fast) var(--ease) var(--duration-fast) backwards;
+}
+
+/* Baja desde detrás del encabezado. El recorte evita que asome por encima mientras sube
+   escondida; va en la misma pieza para no apagar su desenfoque. */
+@keyframes slide-out {
+  from {
+    translate: 0 -100%;
+    clip-path: inset(100% -2rem -2rem);
+  }
+
+  to {
+    translate: 0;
+    clip-path: inset(0 -2rem -2rem);
+  }
+}
+
+.link {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--size-touch);
+  color: inherit;
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.action {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}

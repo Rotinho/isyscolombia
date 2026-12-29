@@ -1,0 +1,6 @@
+.sample {
+  height: var(--space-xl);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--swatch);
+}

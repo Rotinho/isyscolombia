@@ -1,0 +1,184 @@
+/* El encabezado y lo que cuelga de él se quedan arriba juntos. La pestaña empieza en su
+   borde inferior y es más angosta: nada queda debajo del vidrio. */
+.dock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: sticky;
+  top: var(--space-sm);
+  z-index: var(--layer-top);
+  width: min(100% - 2 * var(--space-sm), var(--width-page) + 2 * var(--space-md));
+  margin: var(--space-sm) auto 0;
+  pointer-events: none;
+  /* El radio real del encabezado: la mitad de su alto. */
+  --tab-radius: calc(var(--size-touch) / 2 + var(--space-xs));
+}
+
+.tray {
+  padding-inline: var(--space-lg);
+  pointer-events: auto;
+}
+
+.header {
+  display: grid;
+  pointer-events: auto;
+  border-radius: var(--radius-pill);
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
+}
+
+/* La sombra va aparte para animar solo su opacidad. */
+.header::after {
+  content: "";
+  grid-area: 1 / 1;
+  border-radius: inherit;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s var(--ease);
+}
+
+.header:global(.is-scrolled)::after {
+  opacity: 1;
+}
+
+.bar {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--brand);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.logo {
+  width: 2.75rem;
+  height: auto;
+}
+
+/* En pantallas anchas el menú va en la barra; el popover del navegador solo se usa en celular. */
+.nav {
+  position: static;
+  display: flex;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.toggle,
+.link.home {
+  display: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+  background:
+    linear-gradient(currentColor, currentColor) left bottom var(--space-xs) / 0 var(--border-width)
+    no-repeat;
+  transition: background-size var(--duration-fast) var(--ease);
+}
+
+.link:hover {
+  color: var(--brand);
+  background-size: 100% var(--border-width);
+}
+
+.chevron {
+  transition: rotate var(--duration-fast) var(--ease);
+}
+
+@media (max-width: 40rem) {
+  .header {
+    border-radius: var(--radius);
+  }
+
+  .dock {
+    --tab-radius: var(--radius);
+  }
+
+  .tray {
+    padding-inline: var(--space-sm);
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: var(--size-touch);
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--brand);
+    font: inherit;
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+  }
+
+  .header:has(.nav:popover-open) .chevron {
+    rotate: 180deg;
+  }
+
+  .nav {
+    position: fixed;
+    inset: var(--menu-top) var(--space-sm) auto auto;
+    display: none;
+    min-width: var(--width-menu);
+    padding: var(--space-xs);
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: var(--shadow);
+  }
+
+  .nav:popover-open {
+    display: grid;
+    gap: 0;
+  }
+
+  .link.home {
+    display: inline-flex;
+  }
+
+  /* En el menú la fila se marca con fondo; el subrayado es de la barra ancha. */
+  .nav .link {
+    padding-inline: var(--space-sm);
+    border-radius: var(--radius);
+    background: none;
+  }
+
+  .nav .link:active,
+  .nav .link[aria-current] {
+    background: var(--surface);
+  }
+
+  .nav .link[aria-current] {
+    color: var(--brand);
+    font-weight: var(--font-weight-medium);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron,
+  .link,
+  .header::after {
+    transition: none;
+  }
+}

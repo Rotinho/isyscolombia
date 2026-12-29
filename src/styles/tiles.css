@@ -1,0 +1,40 @@
+.tile-a {
+  fill: var(--fill-a, var(--tile-light));
+}
+
+.tile-b {
+  fill: var(--fill-b, var(--tile-dark));
+}
+
+.tile-c {
+  fill: var(--fill-c, var(--brand));
+}
+
+/* Algunas figuras pasan a la celda vecina y vuelven, cada una a su turno. */
+.tile-move {
+  animation: var(--tile-motion, hop var(--duration-hop) var(--ease) infinite);
+  animation-delay: calc(var(--turn) * var(--duration-hop) / -8);
+}
+
+@keyframes hop {
+  0%,
+  20% {
+    translate: 0;
+  }
+
+  30%,
+  70% {
+    translate: var(--move);
+  }
+
+  80%,
+  100% {
+    translate: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-move {
+    animation: none;
+  }
+}

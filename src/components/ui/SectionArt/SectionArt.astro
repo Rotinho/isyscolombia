@@ -1,0 +1,20 @@
+---
+import styles from "./SectionArt.module.css";
+
+export interface Props {
+  /** Qué pedazo de 300×300 del mosaico se muestra. */
+  viewBox: string;
+  position: "top-right" | "bottom-left";
+  onBrand?: boolean;
+}
+
+const { viewBox, position, onBrand } = Astro.props;
+---
+
+<svg
+  class:list={[styles.art, styles[position === "top-right" ? "topRight" : "bottomLeft"], onBrand && styles.onBrand]}
+  viewBox={viewBox}
+  aria-hidden="true"
+>
+  <use href="#tiles"></use>
+</svg>

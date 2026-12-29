@@ -1,0 +1,18 @@
+---
+import type { Props as Art } from "@/components/ui/SectionArt/SectionArt.astro";
+import SectionArt from "@/components/ui/SectionArt/SectionArt.astro";
+
+interface Props {
+  id?: string;
+  tint?: boolean;
+  art?: Art;
+  class?: string;
+}
+
+const { id, tint, art, class: className } = Astro.props;
+---
+
+<section class:list={["section", art && "has-art", tint && "section-tint", className]} id={id}>
+  {art && <SectionArt {...art} />}
+  <div class="wrap stack"><slot /></div>
+</section>

@@ -1,0 +1,12 @@
+.since {
+  display: grid;
+  align-content: center;
+  color: var(--brand);
+  font-size: var(--font-size-lg);
+}
+
+.year {
+  font-size: var(--font-size-year);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--line-tight);
+}

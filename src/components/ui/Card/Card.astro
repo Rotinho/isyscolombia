@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import styles from "./Card.module.css";
+
+type Props = HTMLAttributes<"a"> & { as?: "a" | "li" | "div" };
+
+const { as: Tag = "div", class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={[styles.card, className]} {...rest}><slot /></Tag>

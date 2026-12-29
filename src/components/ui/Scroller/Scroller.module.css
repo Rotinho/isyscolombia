@@ -1,0 +1,45 @@
+.scroller {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Desvanecido hacia el color del fondo, solo del lado donde queda contenido. */
+.scroller::before,
+.scroller::after {
+  content: "";
+  z-index: 1;
+  grid-area: 1 / 1;
+  width: var(--width-shade);
+  margin-block: var(--space-xs);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-shade) ease;
+}
+
+.scroller::before {
+  justify-self: start;
+  background: linear-gradient(to right, var(--shade), transparent);
+}
+
+.scroller::after {
+  justify-self: end;
+  background: linear-gradient(to left, var(--shade), transparent);
+}
+
+.scroller:global(.has-before)::before,
+.scroller:global(.has-after)::after {
+  opacity: 1;
+}
+
+@media (max-width: 48rem) {
+  .scroller {
+    --width-shade: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroller::before,
+  .scroller::after {
+    transition: none;
+  }
+}

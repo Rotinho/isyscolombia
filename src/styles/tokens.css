@@ -1,0 +1,106 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --duration-turn: 0.35s;
+  --gap-turn: 0.5s;
+  --bg: #fff;
+  --fg: color-mix(in srgb, var(--brand) 30%, #000); /* el azul de marca, casi negro */
+  --brand: #03298c;
+  --accent: #3f95ea;
+  --on-brand: #fff;
+  --muted: color-mix(in srgb, var(--fg) 68%, var(--bg));
+  --surface: color-mix(in srgb, var(--accent) 6%, var(--bg));
+  --border: color-mix(in srgb, var(--brand) 14%, var(--bg));
+
+  --line-art: color-mix(in srgb, #000 14%, var(--bg));
+  --tile-light: color-mix(in srgb, #000 5%, var(--bg));
+  --tile-dark: color-mix(in srgb, #000 11%, var(--bg));
+  --mask-faint: rgb(0 0 0 / 0.2);
+  --tint: #f4f4f5;
+  --header-bg: color-mix(in srgb, var(--bg) 85%, transparent);
+  --shadow: 0 1.5rem 4rem color-mix(in srgb, var(--brand) 18%, transparent);
+  --shadow-light: 0 0 0.75rem color-mix(in srgb, var(--on-brand) 45%, transparent); /* sobre azul */
+  --brand-glass: color-mix(in srgb, var(--brand) 92%, transparent); /* franja de promoción */
+  --blur: 0.75rem;
+  --duration-fast: 0.5s;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --lift: -0.25rem;
+  --press: 0.97;
+  --header-height: 6rem;
+  --size-icon: 2rem;
+  --stroke-icon: 1.5;
+  --layer-top: 10;
+
+  --focus-ring: var(--brand);
+  --width-outline: 2px;
+  --size-touch: 2.75rem;
+
+  --width-problem: 15rem;
+  --width-shade: 4rem;
+  --width-swipe: 80%;
+  --shade: var(--bg);
+  --disabled: 0.4;
+  --duration-word: 2.4s;
+  --duration-hop: 9s;
+  --height-hero: 80svh;
+  --duration-shade: 0.5s;
+  --width-art: clamp(7rem, 22vw, 18rem);
+  --font-size-year: clamp(5rem, 16vw, 11rem);
+  --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: clamp(1.5rem, 3vw, 2rem);
+  --font-size-title: clamp(2.25rem, 6.5vw, 4.25rem);
+  --tracking-tight: -0.025em;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-tight: 1.1;
+  --line-body: 1.6;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: clamp(3.5rem, 9vw, 7rem);
+
+  /* Espaciado por función: cambiar aquí cambia todas las secciones. */
+  --section-pad: var(--space-xl); /* arriba y abajo de cada sección */
+  --gap-block: var(--space-lg); /* entre título, contenido y botones */
+  --gap-title: var(--space-sm); /* entre un título y su bajada */
+  --pad-card: var(--space-md); /* dentro de las tarjetas */
+
+  /* Intensidad de las figuras de fondo, para ajustar a ojo. */
+  --art-light: 1.5%; /* bloques claros, sobre blanco y gris */
+  --art-dark: 3%; /* bloques oscuros */
+  --art-accent: 5%; /* bloques azules */
+  --art-on-brand-light: 2%; /* sobre las franjas azules */
+  --art-on-brand-dark: 3.5%;
+  --art-on-brand-accent: 5%;
+  --art-contact-light: 4%; /* mosaico animado de contacto */
+  --art-contact-dark: 7%;
+  --art-contact-accent: 10%;
+
+  --width-page: 68rem;
+  --gutter: max(var(--space-md), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --page-max: calc(var(--width-page) + 2 * var(--gutter));
+  --width-text: 36rem;
+  --width-hero-lead: 42rem; /* para que la bajada del hero quepa en dos líneas */
+  --width-card: 17rem;
+  --radius: 0.75rem;
+  --radius-pill: 10rem;
+  --border-width: 1px;
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --header-height: 5.5rem;
+    --menu-top: 5.25rem;
+    --width-menu: 12rem;
+  }
+}

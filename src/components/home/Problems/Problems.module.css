@@ -1,0 +1,132 @@
+.problems {
+  --lead-color: color-mix(in srgb, var(--on-brand) 75%, transparent);
+  --link-color: var(--on-brand);
+  --shade: var(--brand);
+  --focus-ring: var(--on-brand);
+  --section-bg: var(--brand);
+  color: var(--on-brand);
+}
+
+.track {
+  scroll-behavior: smooth;
+  display: grid;
+  grid-area: 1 / 1;
+  grid-auto-columns: var(--width-problem);
+  grid-auto-flow: column;
+  gap: var(--space-sm);
+  padding-block: var(--space-sm);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.track > * {
+  scroll-snap-align: start;
+}
+
+.problem {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-md);
+  height: 100%;
+  padding: var(--pad-card);
+  border-radius: var(--radius);
+  background: var(--on-brand);
+  color: var(--fg);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-tight);
+  text-decoration: none;
+  transition:
+    transform var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease);
+}
+
+.problem:focus-visible {
+  outline-color: var(--brand);
+  outline-offset: calc(-3 * var(--width-outline));
+}
+
+.problem:active {
+  transform: scale(var(--press));
+}
+
+@media (hover: hover) {
+  .problem:hover {
+    transform: translateY(var(--lift));
+    box-shadow: var(--shadow-light);
+  }
+}
+
+.more {
+  align-items: center;
+}
+
+/* Las flechas solo sirven con mouse; al tacto se desliza. */
+.arrows {
+  display: none;
+  gap: var(--space-xs);
+  margin-left: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global(.scroller:is(.has-before, .has-after)) ~ .more .arrows {
+    display: flex;
+  }
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  border: var(--border-width) solid var(--on-brand);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--on-brand);
+  cursor: pointer;
+}
+
+.arrow:disabled {
+  cursor: default;
+  opacity: var(--disabled);
+}
+
+@media (max-width: 48rem) {
+  .track {
+    --width-problem: 9rem;
+  }
+
+  .problem {
+    padding: var(--space-sm);
+    font-size: var(--font-size-md);
+  }
+
+  .arrows {
+    display: none;
+  }
+}
+
+/* En pantallas anchas caben todas: rejilla de cuatro, sin desplazamiento ni flechas. */
+@media (min-width: 56rem) {
+  .track {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .problems .arrows {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    scroll-behavior: auto;
+  }
+
+  .problem {
+    transition: none;
+  }
+}

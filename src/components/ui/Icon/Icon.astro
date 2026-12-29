@@ -1,0 +1,26 @@
+---
+import { icons } from "./Icon.constants";
+import styles from "./Icon.module.css";
+import type { IconName } from "./Icon.types";
+
+interface Props {
+  name: IconName;
+  /** "md" para botones y enlaces; "lg" para tarjetas (en azul). */
+  size?: "md" | "lg";
+  /** Solo si el ícono es lo único que hay: es su nombre accesible. */
+  label?: string;
+  class?: string;
+}
+
+const { name, size = "md", label, class: className } = Astro.props;
+---
+
+<svg
+  class:list={[styles[size], className]}
+  viewBox="0 0 24 24"
+  aria-hidden={label ? undefined : "true"}
+  role={label ? "img" : undefined}
+>
+  {label && <title>{label}</title>}
+  <Fragment set:html={icons[name]} />
+</svg>

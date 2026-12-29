@@ -1,0 +1,35 @@
+---
+import Button from "@/components/ui/Button/Button.astro";
+import Tiles from "@/components/ui/Tiles/Tiles.astro";
+import { rotatingWords } from "@/data/hero";
+import { messages } from "@/data/messages";
+import { whatsappUrl } from "@/utils/whatsapp";
+import styles from "./Hero.module.css";
+
+const [first, ...others] = rotatingWords;
+---
+
+<section class={styles.hero} id="inicio">
+  <svg class={styles.mosaic} viewBox="0 0 1600 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <Tiles />
+    <use href="#tiles" x="-800" y="400"></use>
+    <use href="#tiles" x="800" y="400"></use>
+  </svg>
+  <div class:list={["wrap", "gutter", styles.content]}>
+    <h1 class={styles.title}>
+      Confíanos los equipos
+      <span class={styles.line}>de tu
+        <span class={styles.rotator} style={`--words: ${rotatingWords.length}`}>
+          <span class:list={[styles.word, styles.first]} style="--turn: 0">{first}</span>
+          {others.map((word, index) => (
+            <span class={styles.word} style={`--turn: ${index + 1}`} aria-hidden="true" data-word={word} />
+          ))}
+        </span>
+      </span>
+    </h1>
+    <p class="lead">Especialistas en reparación y mantenimiento de computadores, PC gamer e impresoras. En remoto y a domicilio, 24/7.</p>
+    <p class="actions" data-hero-actions>
+      <Button href={whatsappUrl(messages.hero)} icon="whatsapp">Escríbenos por WhatsApp</Button>
+    </p>
+  </div>
+</section>

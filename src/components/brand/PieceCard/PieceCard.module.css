@@ -1,0 +1,6 @@
+.piece {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border-width) solid var(--border);
+}
