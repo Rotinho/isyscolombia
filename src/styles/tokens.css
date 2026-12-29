@@ -102,5 +102,6 @@
     --header-height: 5.5rem;
     --menu-top: 5.25rem;
     --width-menu: 12rem;
+    --width-art: 15rem; /* tres cuadros del tamaño de los del hero */
   }
 }

@@ -140,7 +140,7 @@ Antes de crear uno, revisa esta tabla.
 | `TextMarquee`  | Una línea que se desliza si no cabe                | `text`, `class`                                                       |
 | `Tiles`        | Definición del mosaico (`<use href="#tiles">`)     | Una sola vez por página                                               |
 
-- **Botones:** `solid` sobre claro, `light` sobre azul, `ghost` para acciones secundarias. Un solo ícono por botón. Flecha al final solo si lleva a ver algo; WhatsApp al inicio.
+- **Botones:** `solid` sobre claro, `light` sobre azul, `ghost` para acciones secundarias. Un solo ícono por botón. El texto nunca parte en dos líneas: si no cabe, se desliza. Flecha al final solo si lleva a ver algo; WhatsApp al inicio.
 - **Tarjetas que se tocan:** deben notarse (enlace con flecha, o tarjeta blanca sobre azul que sube).
 - **`Scroller`:** la sombra es del color del fondo (`--shade`).
 

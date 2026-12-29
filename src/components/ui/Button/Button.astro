@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/Icon/Icon.astro";
 import type { IconName } from "@/components/ui/Icon/Icon.types";
+import TextMarquee from "@/components/ui/TextMarquee/TextMarquee.astro";
 import styles from "./Button.module.css";
 
 type Props = Omit<HTMLAttributes<"a">, "type"> & {
@@ -32,6 +33,6 @@ const external = typeof href === "string" && href.startsWith("http");
   {...rest}
 >
   {icon && iconPosition === "start" && <Icon name={icon} />}
-  <slot />
+  <TextMarquee><slot /></TextMarquee>
   {icon && iconPosition === "end" && <Icon name={icon} />}
 </Tag>

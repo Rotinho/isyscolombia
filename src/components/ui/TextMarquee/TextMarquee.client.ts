@@ -23,7 +23,7 @@ for (const marquee of still ? [] : document.querySelectorAll<HTMLElement>("[data
   };
   // Se mide al cambiar el ancho o el texto, también cuando pasa de oculto a visible.
   const measure = () => {
-    const overflow = text.scrollWidth > marquee.clientWidth;
+    const overflow = text.scrollWidth > marquee.clientWidth + 1;
     marquee.toggleAttribute("data-overflow", overflow);
     copy.hidden = !overflow;
     if (!overflow) {

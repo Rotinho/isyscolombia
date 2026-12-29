@@ -1,4 +1,10 @@
+/* Una sola línea: si el texto no cabe, se desliza. */
 .button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
   min-height: var(--size-touch);
   padding: var(--space-xs) var(--space-md);
   border: var(--border-width) solid var(--brand);

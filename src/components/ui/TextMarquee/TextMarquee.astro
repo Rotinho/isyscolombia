@@ -4,7 +4,8 @@
 import styles from "./TextMarquee.module.css";
 
 interface Props {
-  text: string;
+  /** O el contenido como hijo. */
+  text?: string;
   class?: string;
 }
 
@@ -13,9 +14,9 @@ const { text, class: className } = Astro.props;
 
 <span class:list={[styles.marquee, className]} data-marquee>
   <span class={styles.track} data-marquee-track>
-    <span class={styles.text} data-marquee-text>{text}</span>
+    <span class={styles.text} data-marquee-text><slot>{text}</slot></span>
     <!-- La segunda copia hace invisible el salto del bucle. -->
-    <span class={styles.text} aria-hidden="true" data-marquee-copy hidden>{text}</span>
+    <span class={styles.text} aria-hidden="true" data-marquee-copy hidden><slot>{text}</slot></span>
   </span>
 </span>
 
