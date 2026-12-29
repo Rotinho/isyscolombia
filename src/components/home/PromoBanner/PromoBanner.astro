@@ -1,5 +1,6 @@
 ---
 import Icon from "@/components/ui/Icon/Icon.astro";
+import TextMarquee from "@/components/ui/TextMarquee/TextMarquee.astro";
 import { examplePromo, promos } from "@/data/promos";
 import { whatsappUrl } from "@/utils/whatsapp";
 import styles from "./PromoBanner.module.css";
@@ -26,10 +27,8 @@ const list = [
     >
       <div class={styles.bar}>
         <a class={styles.link} href={whatsappUrl(promo.message)} target="_blank" rel="noopener">
-          <Icon name="whatsapp" />
-          <span>
-            {promo.text} <span class={styles.action}>Contáctanos</span>
-          </span>
+          <TextMarquee text={promo.text} />
+          <Icon name="arrowRight" label="Contáctanos" class={styles.action} />
         </a>
         <button class={styles.close} type="button" aria-label="Cerrar promoción" data-promo-close>
           <Icon name="close" />

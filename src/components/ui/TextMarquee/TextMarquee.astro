@@ -1,0 +1,24 @@
+---
+// Texto de una línea que, si no cabe, se desliza en bucle. Si cabe, queda quieto.
+// Lógica copiada de `TextMarquee` de ~/Code/Personal/ui (allá en Solid).
+import styles from "./TextMarquee.module.css";
+
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+---
+
+<span class:list={[styles.marquee, className]} data-marquee>
+  <span class={styles.track} data-marquee-track>
+    <span class={styles.text} data-marquee-text>{text}</span>
+    <!-- La segunda copia hace invisible el salto del bucle. -->
+    <span class={styles.text} aria-hidden="true" data-marquee-copy hidden>{text}</span>
+  </span>
+</span>
+
+<script>
+  import "./TextMarquee.client";
+</script>

@@ -1,0 +1,64 @@
+.marquee {
+  display: block;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Si no cabe, los bordes se desvanecen. En reposo solo el derecho, para no comerse la
+   primera letra; el izquierdo aparece mientras se desliza. */
+@property --marquee-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.marquee[data-overflow] {
+  transition: --marquee-fade-start var(--duration-fast) var(--ease);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--marquee-fade-start),
+    #000 calc(100% - var(--space-sm)),
+    transparent
+  );
+}
+
+.marquee[data-moving] {
+  --marquee-fade-start: var(--space-sm);
+}
+
+.track {
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-lg);
+  width: max-content;
+}
+
+.marquee[data-moving] .track {
+  animation: marquee-scroll var(--marquee-duration) linear 1;
+}
+
+.text {
+  white-space: nowrap;
+}
+
+.text[hidden] {
+  display: none;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(calc(-1 * var(--marquee-distance)));
+  }
+}
+
+/* Sin movimiento, el texto se lee completo en las líneas que necesite. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: auto;
+  }
+
+  .text {
+    white-space: normal;
+  }
+}

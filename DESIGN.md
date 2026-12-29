@@ -104,11 +104,11 @@ Pestaña azul translúcida que baja desde el encabezado y se queda arriba con é
 2. `bun run dev` y mira la página. Antes de su fecha no se ve: para probar el texto, pon `from` en hoy y devuélvelo después.
 3. Publica la web.
 
-| Campo           | Qué es                                                          |
-| --------------- | --------------------------------------------------------------- |
-| `text`          | Qué y cuándo, en una frase corta. «Contáctanos» se agrega solo. |
-| `message`       | Lo que llega escrito a WhatsApp.                                |
-| `from`, `until` | `AAAA-MM-DD`, hora de Colombia, ambos días incluidos.           |
+| Campo           | Qué es                                                                              |
+| --------------- | ----------------------------------------------------------------------------------- |
+| `text`          | Qué y cuándo, en una frase corta. La flecha se agrega sola. Si no cabe, se desliza. |
+| `message`       | Lo que llega escrito a WhatsApp.                                                    |
+| `from`, `until` | `AAAA-MM-DD`, hora de Colombia, ambos días incluidos.                               |
 
 - Se ve **una sola**: la primera vigente de la lista.
 - Vencida, se oculta sola. Las vencidas se pueden borrar cuando quieras.
@@ -137,6 +137,7 @@ Antes de crear uno, revisa esta tabla.
 | `OfferSection` | Sección de tarjetas que llevan a WhatsApp          | `id`, `title`, `offers`, `action`, `art`                              |
 | `OfferCard`    | Una de esas tarjetas                               | `offer`, `action`                                                     |
 | `Scroller`     | Fila deslizable con sombra donde queda contenido   | El hijo lleva `.track`; flechas opcionales con `data-step`            |
+| `TextMarquee`  | Una línea que se desliza si no cabe                | `text`, `class`                                                       |
 | `Tiles`        | Definición del mosaico (`<use href="#tiles">`)     | Una sola vez por página                                               |
 
 - **Botones:** `solid` sobre claro, `light` sobre azul, `ghost` para acciones secundarias. Un solo ícono por botón. Flecha al final solo si lleva a ver algo; WhatsApp al inicio.

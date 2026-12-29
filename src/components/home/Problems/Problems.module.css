@@ -71,7 +71,7 @@
   margin-left: auto;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (width > 48rem) {
   :global(.scroller:is(.has-before, .has-after)) ~ .more .arrows {
     display: flex;
   }
@@ -102,10 +102,6 @@
   .problem {
     padding: var(--space-sm);
     font-size: var(--font-size-md);
-  }
-
-  .arrows {
-    display: none;
   }
 }
 
