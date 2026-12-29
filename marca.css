@@ -1,0 +1,47 @@
+/* Solo del manual de marca; colores y tipografía salen de styles.css. */
+.page.brandbook {
+  background: var(--bg);
+}
+
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-card)), 1fr));
+  gap: var(--space-sm);
+  list-style: none;
+}
+
+.swatch-color {
+  height: var(--space-xl);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--swatch);
+}
+
+.logo-card {
+  justify-items: center;
+}
+
+.logo-card-dark {
+  background: var(--brand);
+}
+
+.logo-sample {
+  width: var(--width-logo, 12rem);
+  max-width: 100%;
+  height: auto;
+  padding: var(--space-md);
+}
+
+.pattern {
+  display: block;
+  width: 100%;
+  height: auto;
+  --tile-motion: none;
+}
+
+.piece {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border-width) solid var(--border);
+}

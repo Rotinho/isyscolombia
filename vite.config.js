@@ -1,4 +1,6 @@
 export default {
+  // Dos páginas: la web y el manual de marca.
+  build: { rolldownOptions: { input: ["index.html", "marca.html"] } },
   server: {
     port: 4226,
     strictPort: true,
